@@ -12,13 +12,12 @@
    LAYOUT: одна колонка: шапка со счётом → поле → коллекция → правила */
 :root{color-scheme:dark;--bg:#0E1116;--panel:#171B22;--line:#262C36;--ink:#F3F1EC;--dim:#9AA3B2;--y:#F2B705;--gold:#FFD34D}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#1B2130 0%,var(--bg) 60%);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;min-height:100%;overflow-x:clip}
+html,body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#1B2130 0%,var(--bg) 60%);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;min-height:100%;overflow-x:clip;overscroll-behavior:none}
 button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><script src="https://telegram.org/js/telegram-web-app.js"></script>
-</head><body>
+</style><script src="https://telegram.org/js/telegram-web-app.js"></script></head><body>
 <style>
-.wrap{max-width:470px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 14px 28px}
+.wrap{max-width:470px;margin:0 auto;padding:max(14px,env(safe-area-inset-top),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 6px)) 14px 28px}
 .top{display:flex;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .logo{font:800 clamp(24px,7vw,30px)/1 Unbounded,sans-serif;letter-spacing:-1px;margin:0}
 .logo b{color:var(--y)}
@@ -226,7 +225,7 @@ function save() { store.set('state', snapshot()); store.set('best', best); store
 
 
 // ---- «Отправить другу»: выбор чата в Telegram с готовым текстом
-const GAME_LINK = 'https://t.me/holdbuychina_bot';   // заменить на прямую ссылку на игру в HOLD market
+const GAME_LINK = 'https://t.me/holdgamesbot?startapp';
 function sendText() { const top = Math.max(1, ...tiles.map(t => t.lv)); return `Я набрал ${score.toLocaleString('ru')} очков в 2048 HOLD и собрал ${lvInfo(top)[0]} 🔥 Сможешь больше?`; }
 function sendHref() { return 'https://t.me/share/url?url=' + encodeURIComponent(GAME_LINK) + '&text=' + encodeURIComponent(sendText()); }
 function sendClick(e) { const tg = window.Telegram?.WebApp; e.currentTarget.href = sendHref(); if (tg?.openTelegramLink) { e.preventDefault(); try { tg.openTelegramLink(sendHref()); } catch (er) {} } }
@@ -259,7 +258,11 @@ $('sndBtn').onclick = () => { sound = !sound; $('sndBtn').textContent = sound ? 
 // ---- старт
 best = store.get('best') || 0; (store.get('got') || []).forEach(l => got.add(l)); sound = store.get('sound') !== false; $('sndBtn').textContent = sound ? '🔊' : '🔇';
 const st = store.get('state'); if (st && st.g) { restore(st); promoShown = !!store.get('promo'); render(true); } else newGame();
-try { window.Telegram?.WebApp?.ready(); window.Telegram?.WebApp?.expand(); } catch (e) {}
+// ---- Telegram: не закрывать игру свайпом вниз, на весь экран
+try { const tg = window.Telegram?.WebApp; if (tg) { tg.ready(); tg.expand();
+  if (tg.isVersionAtLeast?.('7.7')) tg.disableVerticalSwipes();
+  if (tg.isVersionAtLeast?.('6.1')) { tg.setHeaderColor('#0E1116'); tg.setBackgroundColor('#0E1116'); }
+  if (tg.isVersionAtLeast?.('7.10')) tg.setBottomBarColor?.('#0E1116'); } } catch (e) {}
 setTimeout(() => heroSay('Собери ' + LV[WIN_LV][0] + '!', 2400), 700); tiles.forEach(t => reached.add(t.lv));
 }
 </script>
