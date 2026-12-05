@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>2048 · HOLD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +17,9 @@ html,body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#1B2130 0%,var(
 button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style><script src="https://telegram.org/js/telegram-web-app.js"></script></head><body>
+<script>/* автообновление: если на сервере новая версия — перезагрузить без кэша */
+(function () { var B = '202612051851'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+  if (d && d.v && d.v !== B) { var u = new URL(location.href); if (u.searchParams.get('v') !== d.v) { u.searchParams.set('v', d.v); location.replace(u.href); } } }).catch(function () {}); } catch (e) {} })();</script>
 <script>try { const sp = window.Telegram?.WebApp?.initDataUnsafe?.start_param; if (sp === 'slot' && !location.search.includes('tab=')) location.replace('slot.html'); } catch (e) {}</script>
 <style>
 .wrap{max-width:470px;margin:0 auto;padding:max(14px,env(safe-area-inset-top),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px) + 6px)) 14px 28px}
