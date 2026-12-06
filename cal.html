@@ -85,7 +85,7 @@ header p{margin:8px 0 0;color:var(--dim);font-weight:700;font-size:14px}
 .vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style></head><body>
 <script>/* автообновление */
-(function () { var B = '202612052149'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+(function () { var B = '202612061201'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
   if (d && d.v && d.v !== B) { var u = new URL(location.href); if (u.searchParams.get('v') !== d.v) { u.searchParams.set('v', d.v); location.replace(u.href); } } }).catch(function () {}); } catch (e) {} })();</script>
 <div class="bg" aria-hidden="true"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -154,20 +154,20 @@ const WALL = n => new URL('hold_oboi_' + n + '.jpg', location.href).href;
 const F = (t) => ({ k: 'fact', t });
 const DAYS = {
   1: { k: 'spins', n: 20 }, 2: F('Air Force 1 вышли в 1982 году и названы в честь самолёта президента США — Air Force One. Это первые баскетбольные кроссовки Nike с воздушной подушкой Air.'),
-  3: { k: 'coins', n: 300 }, 4: { k: 'wall', n: 1 }, 5: { k: 'spins', n: 50 }, 6: { k: 'fs', n: 5 },
-  7: { k: 'pair', img: 'ad', title: AD.title, sub: AD.sub, url: AD.url }, 8: { k: 'coins', n: 300 },
+  3: { k: 'coins', n: 600 }, 4: F('Air Jordan 1 вышли в 1985 году — это первые именные кроссовки Майкла Джордана. С них началась линейка Air Jordan, которая выходит до сих пор.'), 5: { k: 'spins', n: 50 }, 6: { k: 'fs', n: 5 },
+  7: { k: 'pair', img: 'ad', title: AD.title, sub: AD.sub, url: AD.url }, 8: { k: 'coins', n: 600 },
   9: F('adidas Samba придумали в 1949 году для футбольных тренировок на замёрзших полях. Отсюда цепкая резиновая подошва, которую любят до сих пор.'),
   10: { k: 'spins', n: 20 }, 11: { k: 'pair', img: 1, title: 'adidas Samba к Новому году', sub: 'Классика, которая подходит ко всему', url: MARKET },
-  12: { k: 'coins', n: 500 }, 13: { k: 'flash', code: 'snow300', d: 13 },
+  12: { k: 'coins', n: 1000 }, 13: { k: 'flash', code: 'snow300', d: 13 },
   14: F('Nike Mag появились в фильме «Назад в будущее 2» в 1989 году. Пару с автошнуровкой выпустили только в 2016-м — всего 89 пар.'),
   15: { k: 'spins', n: 20 }, 16: { k: 'promo', code: 'dostavka' }, 17: { k: 'pair', img: 9, title: 'Jordan 1 Low', sub: 'Подарок, который точно наденут', url: MARKET },
-  18: { k: 'coins', n: 300 }, 19: { k: 'fs', n: 5 }, 20: { k: 'flash', code: 'elka300', d: 20 },
+  18: { k: 'coins', n: 600 }, 19: { k: 'fs', n: 5 }, 20: { k: 'flash', code: 'elka300', d: 20 },
   21: F('Vans Old Skool вышли в 1977 году. Это первая модель Vans с фирменной полосой на боку — её тогда называли «jazz stripe».'),
-  22: { k: 'spins', n: 50 }, 23: { k: 'wall', n: 2 }, 24: { k: 'pair', img: 8, title: 'New Balance 2002R', sub: 'Мягкие, тёплые и в тренде этой зимой', url: MARKET },
-  25: { k: 'coins', n: 500 }, 26: { k: 'fs', n: 5 }, 27: { k: 'flash', code: 'ded300', d: 27 },
+  22: { k: 'spins', n: 50 }, 23: { k: 'toast', t: 'Пусть в новом году каждый шаг будет уверенным, а каждая пара — любимой. Пусть дороги ведут туда, куда хочется, а рядом будут те, с кем хочется идти. С наступающим! — HOLD' }, 24: { k: 'pair', img: 8, title: 'New Balance 2002R', sub: 'Мягкие, тёплые и в тренде этой зимой', url: MARKET },
+  25: { k: 'coins', n: 1000 }, 26: { k: 'fs', n: 5 }, 27: { k: 'flash', code: 'ded300', d: 27 },
   28: F('New Balance 2002 вышли в 2010 году как премиальная беговая модель, а в 2020-м вернулись в обновлённом виде — так появились 2002R.'),
-  29: { k: 'spins', n: 50 }, 30: { k: 'coins', n: 1000 }, 31: { k: 'main', code: 'win1000' } };
-const ICON = { spins: '🎰', coins: '🪙', fs: '🔥', fact: '💡', wall: '🖼️', pair: '👟', flash: '⚡', promo: '🚚', main: '🎁' };
+  29: { k: 'spins', n: 50 }, 30: { k: 'coins', n: 2000 }, 31: { k: 'main', code: 'win1000' } };
+const ICON = { spins: '🎰', coins: '🪙', fs: '🔥', fact: '💡', wall: '🖼️', toast: '🥂', pair: '👟', flash: '⚡', promo: '🚚', main: '🎁' };
 
 // ---- дата: календарь декабря 2026
 const now = new Date(), TODAY = now.getFullYear() === 2026 && now.getMonth() === 11 ? now.getDate() : (now.getFullYear() > 2026 ? 32 : 0);
@@ -180,7 +180,7 @@ const save = () => { wr('hcal_opened', opened); wr('hcal_album', album); wr('hca
 
 // ---- бонусы в автомат (та же память, что у автомата)
 function slotToday() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-function addSpins(n) { const t = slotToday(); const left = rd('hslot_day') === t ? (rd('hslot_left') ?? 100) : 100; wr('hslot_day', t); wr('hslot_left', left + n); }
+function addSpins(n) { const t = slotToday(); const left = rd('hslot_day') === t ? (rd('hslot_left') ?? 60) : 60; wr('hslot_day', t); wr('hslot_left', left + n); }
 function addCoins(n) { wr('hslot_coins', (rd('hslot_coins') || 0) + n); }
 function addFs(n) { wr('hslot_fs', (rd('hslot_fs') || 0) + n); }
 
@@ -209,8 +209,8 @@ $('grid').addEventListener('click', e => { const b = e.target.closest('.box'); i
 function openDay(d) { const g = DAYS[d]; let res = { ...g };
   if (g.k === 'spins') addSpins(g.n); else if (g.k === 'coins') addCoins(g.n); else if (g.k === 'fs') addFs(g.n);
   else if (g.k === 'flash') { if (TODAY === g.d) PZ.add(g.code); else { addSpins(50); res = { k: 'flashLate', d: g.d }; } }
-  else if (g.k === 'promo') { if (!PZ.add(g.code)) { addCoins(500); res = { k: 'coinsAlt', n: 500 }; } }
-  else if (g.k === 'main') { if (!PZ.add(g.code)) { addFs(12); addCoins(2000); res = { k: 'mainAlt' }; } }
+  else if (g.k === 'promo') { if (!PZ.add(g.code)) { addCoins(1000); res = { k: 'coinsAlt', n: 1000 }; } }
+  else if (g.k === 'main') { if (!PZ.add(g.code)) { addFs(12); addCoins(4000); res = { k: 'mainAlt' }; } }
   opened[d] = { t: Date.now(), r: res.k };
   // наклейка за новый день
   let newStk = null; const key = dkey();
@@ -225,16 +225,16 @@ function giftView(d, r) { const g = DAYS[d];
     case 'coinsAlt': return { ic: '🪙', h: `+${fmt(r.n)} монет`, p: 'Бесплатная доставка у тебя уже есть, поэтому держи монеты в автомат.', act: `<a class="btn y" href="slot.html">В автомат</a>` };
     case 'fs': return { ic: '🔥', h: `${g.n} горячих вращений`, p: 'Бесплатные вращения ×2 уже ждут в автомате.', act: `<a class="btn y" href="slot.html">Крутить ×2</a>` };
     case 'fact': return { ic: '💡', h: 'Факт дня', p: g.t, act: '' };
-    case 'wall': return { ic: `<img src="hold_oboi_${g.n}.jpg" alt="Обои HOLD">`, h: 'Обои на телефон', p: 'Новогодние обои с нашим персонажем.', act: `<button class="btn y" data-wall="${g.n}">Скачать</button>` };
+    case 'toast': return { ic: '🥂', h: 'Тост от HOLD', p: g.t, act: `<button class="btn y" data-toast="${d}">Отправить другу</button>` };
     case 'pair': return { ic: `<img src="${g.img === 'ad' ? AD.img : IMGS[g.img]}" alt="">`, h: g.title, p: g.sub, act: `<a class="btn y" data-go="${g.url}" href="${g.url}" target="_blank" rel="noopener">Посмотреть в HOLD market</a>` };
     case 'flash': return { ic: '⚡', h: 'Флеш-скидка 300 ₽', p: `Действует только сегодня, ${g.d} декабря. Введи код при заказе в HOLD market.`, code: g.code };
     case 'flashLate': return { ic: '🎰', h: '+50 вращений', p: `Флеш-код этого окошка действовал только ${r.d} декабря. Держи замену — вращения в автомат.`, act: `<a class="btn y" href="slot.html">Крутить</a>` };
     case 'promo': return { ic: '🚚', h: 'Бесплатная доставка', p: 'Промокод на бесплатную доставку товаров из наличия.', code: g.code };
     case 'main': return { ic: '🎁', h: 'Подарок от HOLD', p: 'С Новым годом! Промокод на скидку 1 000 ₽.', code: g.code };
-    case 'mainAlt': return { ic: '🎁', h: 'С Новым годом!', p: 'Промокод на 1 000 ₽ у тебя уже есть, поэтому держи 12 горячих вращений и 2 000 монет в автомат.', act: `<a class="btn y" href="slot.html">Крутить</a>` };
+    case 'mainAlt': return { ic: '🎁', h: 'С Новым годом!', p: 'Промокод на 1 000 ₽ у тебя уже есть, поэтому держи 12 горячих вращений и 4 000 монет в автомат.', act: `<a class="btn y" href="slot.html">Крутить</a>` };
   } return { ic: '🎁', h: 'Подарок', p: '' }; }
 
-function showGift(d, again, r, newStk) { r = r || { k: opened[d]?.r || DAYS[d].k, d: DAYS[d].d, n: DAYS[d].n }; if (r.k === 'coinsAlt') r.n = 500;
+function showGift(d, again, r, newStk) { r = r || { k: opened[d]?.r || DAYS[d].k, d: DAYS[d].d, n: DAYS[d].n }; if (r.k === 'wall') r = { k: DAYS[d].k }; if (r.k === 'coinsAlt') r.n = 1000;
   const v = giftView(d, r);
   open(`<div class="day">${d} декабря${again ? ' · уже открыто' : ''}</div><div class="gift">${v.ic}</div><h3>${v.h}</h3><p>${v.p}</p>${v.code ? `<div class="code">${v.code}</div>` : ''}
     <div class="row">${v.code ? `<button class="btn y" data-copy="${v.code}">Скопировать</button>` : ''}${v.act || ''}<button class="btn" data-close>${newStk ? 'Дальше' : 'Закрыть'}</button></div>`, newStk ? () => showSticker(newStk) : null); }
@@ -252,6 +252,7 @@ $('modal').addEventListener('click', e => { if (e.target.id === 'modal') close()
 $('mcard').addEventListener('click', e => { const c = e.target.closest('[data-copy]'), w = e.target.closest('[data-wall]'), go = e.target.closest('[data-go]');
   if (c) { navigator.clipboard?.writeText(c.dataset.copy).then(() => { c.textContent = 'Скопировано ✓'; }, () => { c.textContent = 'Код: ' + c.dataset.copy; }); buzz('light'); return; }
   if (w) { const url = WALL(w.dataset.wall), tg = window.Telegram?.WebApp; try { if (tg?.downloadFile && tg.isVersionAtLeast?.('8.0')) tg.downloadFile({ url, file_name: 'hold_oboi_' + w.dataset.wall + '.jpg' }); else window.open(url, '_blank', 'noopener'); } catch (er) { window.open(url, '_blank'); } return; }
+  const ts = e.target.closest('[data-toast]'); if (ts) { const txt = DAYS[ts.dataset.toast].t, url = 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/holdgamesbot?startapp=cal') + '&text=' + encodeURIComponent('🥂 ' + txt), tg = window.Telegram?.WebApp; try { if (tg?.openTelegramLink && tg.initData) tg.openTelegramLink(url); else window.open(url, '_blank', 'noopener'); } catch (er) { location.href = url; } return; }
   if (go) { e.preventDefault(); const tg = window.Telegram?.WebApp; try { if (tg?.openTelegramLink && tg.initData) tg.openTelegramLink(go.dataset.go); else window.open(go.dataset.go, '_blank', 'noopener'); } catch (er) { location.href = go.dataset.go; } return; }
   if (e.target.closest('[data-close]')) close(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('modal').classList.contains('on')) close(); });

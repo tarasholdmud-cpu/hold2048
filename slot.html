@@ -196,6 +196,11 @@ summary::after{content:'＋';color:var(--gold)}details[open] summary::after{cont
 @keyframes shk{20%{transform:translate(-5px,2px) rotate(-.6deg)}40%{transform:translate(5px,-2px) rotate(.6deg)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,-1px)}}
 .cab.lucky::after{content:'';position:absolute;inset:-4px;border-radius:30px;pointer-events:none;box-shadow:0 0 0 3px #B8FF6B,0 0 34px 8px rgba(160,255,90,.75);animation:lk .4s ease-in-out infinite alternate}
 @keyframes lk{from{opacity:.45}to{opacity:1}}
+.sdots{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 12px}
+.sd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.sd b{font:900 13px/1 Unbounded,sans-serif}.sd small{font-size:10px;color:var(--dim);font-weight:800}
+.sd.on{background:rgba(255,211,77,.18);border-color:rgba(255,211,77,.6)}.sd.on small{color:var(--gold)}
+.sd.now{box-shadow:0 0 0 2px var(--gold),0 0 14px rgba(255,200,60,.6)}
 .hero{position:fixed;bottom:0;right:max(4px,calc(50% - 250px));width:clamp(110px,31vw,150px);z-index:20;transform:translateY(105%);transition:transform .45s cubic-bezier(.34,1.56,.64,1);cursor:pointer}
 .hero.on{transform:translateY(16%)}
 .hero img{width:100%;display:block;filter:drop-shadow(0 -6px 18px rgba(0,0,0,.5))}
@@ -206,22 +211,22 @@ summary::after{content:'＋';color:var(--gold)}details[open] summary::after{cont
 .vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style></head><body>
 <script>/* автообновление: если на сервере новая версия — перезагрузить без кэша */
-(function () { var B = '202612052149'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+(function () { var B = '202612061201'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
   if (d && d.v && d.v !== B) { var u = new URL(location.href); if (u.searchParams.get('v') !== d.v) { u.searchParams.set('v', d.v); location.replace(u.href); } } }).catch(function () {}); } catch (e) {} })();</script>
 <div class="rays" aria-hidden="true"></div><div class="bg" aria-hidden="true"></div><div class="blob" style="width:300px;height:300px;left:-120px;top:25%;background:radial-gradient(circle,#FF3DD8,transparent 65%)" aria-hidden="true"></div><div class="blob" style="width:320px;height:320px;right:-140px;top:58%;background:radial-gradient(circle,#38E8FF,transparent 65%)" aria-hidden="true"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="wrap">
   <nav class="topnav"><a class="back" href="./">‹ Все игры</a></nav>
-  <header class="title"><h1>АВТОМАТ HOLD</h1><p>1 000 монет — бесплатная доставка*<br>15 000 монет — скидка 500 ₽</p><p class="star">*доставка — на товары из наличия</p></header>
+  <header class="title"><h1>АВТОМАТ HOLD</h1><p>1 000 монет — бесплатная доставка*<br>15 000 — скидка 500 ₽ · 30 000 — скидка 1000 ₽</p><p class="star">*доставка — на товары из наличия</p></header>
   <div class="stats">
     <div class="st coin"><small>МОНЕТЫ</small><span id="coins">0</span></div>
-    <div class="st"><small>ВРАЩЕНИЯ</small><span id="spinsLeft">100</span></div>
+    <div class="st"><small>ВРАЩЕНИЯ</small><span id="spinsLeft">60</span></div>
     <div class="st fsb"><small>🔥 БОНУС ×2</small><span id="fsLeft">0</span></div>
   </div>
   <div class="cab" id="cab"><img class="stk peek" data-stk="hold_peek" alt=""><img class="stk drop" data-stk="stay_tuned" alt="">
     <div class="lamps" id="lamps"></div>
     <div class="cab-in">
-      <div class="marquee" aria-label="Джекпот: бесплатная доставка"><div class="tick" aria-hidden="true"><span><i>★</i> ДЖЕКПОТ: БЕСПЛАТНАЯ ДОСТАВКА <i>★</i> 1 000 МОНЕТ — ДОСТАВКА <i>★</i> 15 000 МОНЕТ — 500 ₽ <i>★</i> ДОСТАВКА — НА ТОВАРЫ ИЗ НАЛИЧИЯ </span><span><i>★</i> ДЖЕКПОТ: БЕСПЛАТНАЯ ДОСТАВКА <i>★</i> 1 000 МОНЕТ — ДОСТАВКА <i>★</i> 15 000 МОНЕТ — 500 ₽ <i>★</i> ДОСТАВКА — НА ТОВАРЫ ИЗ НАЛИЧИЯ </span></div></div>
+      <div class="marquee" aria-label="Джекпот: бесплатная доставка"><div class="tick" aria-hidden="true"><span><i>★</i> ДЖЕКПОТ: БЕСПЛАТНАЯ ДОСТАВКА <i>★</i> 1 000 МОНЕТ — ДОСТАВКА <i>★</i> 15 000 МОНЕТ — 500 ₽ <i>★</i> 30 000 МОНЕТ — 1000 ₽ <i>★</i> ДОСТАВКА — НА ТОВАРЫ ИЗ НАЛИЧИЯ </span><span><i>★</i> ДЖЕКПОТ: БЕСПЛАТНАЯ ДОСТАВКА <i>★</i> 1 000 МОНЕТ — ДОСТАВКА <i>★</i> 15 000 МОНЕТ — 500 ₽ <i>★</i> 30 000 МОНЕТ — 1000 ₽ <i>★</i> ДОСТАВКА — НА ТОВАРЫ ИЗ НАЛИЧИЯ </span></div></div>
       <div class="win-window"><div class="reels" id="reels"></div><svg id="lines" aria-hidden="true"></svg><div class="wincount" id="wincount" aria-hidden="true"></div></div>
       <div class="msg" id="msg" aria-live="polite">Жми «Крутить»</div>
     </div>
@@ -243,11 +248,11 @@ summary::after{content:'＋';color:var(--gold)}details[open] summary::after{cont
     <div class="rules"><p>10 линий. Выигрыш — 3, 4 или 5 одинаковых значков подряд слева направо по линии.</p>
     <p><b>HOLDBEAST</b> — джокер, заменяет любой значок. 5 HOLDBEAST или 5 «Курьеров HOLD» на линии — <b>джекпот</b>.</p>
     <p>3 и больше <b>Бонусов HOLD</b> (крутящийся значок с персонажем) в любом месте — горячие бесплатные вращения, все выигрыши ×2.</p>
-    <p>Набери 1 000 монет — промокод на бесплатную доставку товаров из наличия, 15 000 монет — промокод на скидку 500 ₽. Промокоды общие для всех игр HOLD: каждый выдаётся один раз — если код уже получен в другой игре, повторно он не выдаётся.</p></div></details>
+    <p>Набери 1 000 монет — промокод на бесплатную доставку товаров из наличия, 15 000 монет — промокод на скидку 500 ₽, 30 000 монет — промокод на скидку 1000 ₽. Промокоды общие для всех игр HOLD: каждый выдаётся один раз — если код уже получен в другой игре, повторно он не выдаётся.</p></div></details>
   <footer class="legal">
     <p><b>Это бесплатная развлекательная игра магазина HOLD.</b> Она не является азартной игрой, лотереей или пари: ставок нет, участие бесплатное, ничего покупать не нужно.</p>
     <p>Монеты — игровые очки. У них нет денежной стоимости: их нельзя купить, продать, передать или обменять на деньги.</p>
-    <p>Призы — промокоды магазина HOLD: бесплатная доставка товаров из наличия (за 1 000 монет) и скидка 500 ₽ на заказ (за 15 000 монет). Промокод не обменивается на деньги, один промокод — один заказ.</p>
+    <p>Призы — промокоды магазина HOLD: бесплатная доставка товаров из наличия (за 1 000 монет), скидка 500 ₽ на заказ (за 15 000 монет) и скидка 1000 ₽ на заказ (за 30 000 монет). Промокод не обменивается на деньги, один промокод — один заказ.</p>
     <p>Организатор — магазин HOLD. Условия игры и призы могут меняться.</p></footer>
 </div>
 <img class="runner" id="runner" data-stk="hold_running_box" alt="">
@@ -286,23 +291,24 @@ document.querySelectorAll('[data-adslot]').forEach(el => { el.innerHTML = adHTML
 
 document.querySelectorAll('[data-stk]').forEach(i => { i.src = STK[i.dataset.stk]; });
 // ---- настройки
-const DAILY = 100;
+const DAILY = 60;
 // призы: копятся по очереди. code — промокод, который выдаёт игра
 const PRIZES = [{ goal: 1000, code: 'dostavka', name: 'бесплатную доставку товаров из наличия', icon: '🚚', title: 'До бесплатной доставки' },
-                { goal: 15000, code: 'vau500', name: 'скидку 500 ₽ на заказ', icon: '💸', title: 'До промокода на 500 ₽' }];
+                { goal: 15000, code: 'vau500', name: 'скидку 500 ₽ на заказ', icon: '💸', title: 'До промокода на 500 ₽' },
+                { goal: 30000, code: 'win1000', name: 'скидку 1000 ₽ на заказ', icon: '💰', title: 'До промокода на 1000 ₽' }];
 const fmt = n => n.toLocaleString('ru');
 const GAME_LINK = 'https://t.me/holdgamesbot?startapp=slot';
 // символы: 8 наших стикеров + HOLDBEAST (джокер) + Бонус HOLD (крутится)
 const S = [
-  { n: 'New Balance', stk: 'newbalance_550', c0: '#14302A', c1: '#3A6A58', pay: [40, 100, 300], w: 10 },
-  { n: 'Supreme', stk: 'supreme_script', c0: '#3A0A0C', c1: '#9A1A1E', pay: [40, 100, 300], w: 10 },
-  { n: 'Nike', stk: 'nike_circle_orange', c0: '#3A1A0A', c1: '#8A3A12', pay: [50, 150, 400], w: 8 },
-  { n: 'adidas', stk: 'adidas_shield', c0: '#0E1E3E', c1: '#2A4A8A', pay: [50, 150, 400], w: 8 },
-  { n: 'Vans', stk: 'vans_checker', c0: '#2A2418', c1: '#6A5A3A', pay: [80, 200, 600], w: 6 },
-  { n: 'New Drop', stk: 'new_drop', c0: '#3A0A0E', c1: '#8A1A22', pay: [100, 300, 800], w: 5 },
-  { n: 'Король HOLD', stk: 'hold_shoe_crown', hot: 1, c0: '#5A3A00', c1: '#E8A325', pay: [120, 400, 1200], w: 4 },
-  { n: 'Курьер HOLD', stk: 'hold_running_box', hot: 1, c0: '#6B4300', c1: '#FFC93A', pay: [150, 600, 2000], w: 3 },
-  { n: 'HOLDBEAST', stk: 'hold_logo_globe', wild: 1, pay: [250, 1000, 5000], w: 2.2 },
+  { n: 'New Balance', stk: 'newbalance_550', c0: '#14302A', c1: '#3A6A58', pay: [80, 200, 600], w: 10 },
+  { n: 'Supreme', stk: 'supreme_script', c0: '#3A0A0C', c1: '#9A1A1E', pay: [80, 200, 600], w: 10 },
+  { n: 'Nike', stk: 'nike_circle_orange', c0: '#3A1A0A', c1: '#8A3A12', pay: [100, 300, 800], w: 8 },
+  { n: 'adidas', stk: 'adidas_shield', c0: '#0E1E3E', c1: '#2A4A8A', pay: [100, 300, 800], w: 8 },
+  { n: 'Vans', stk: 'vans_checker', c0: '#2A2418', c1: '#6A5A3A', pay: [160, 400, 1200], w: 6 },
+  { n: 'New Drop', stk: 'new_drop', c0: '#3A0A0E', c1: '#8A1A22', pay: [200, 600, 1600], w: 5 },
+  { n: 'Король HOLD', stk: 'hold_shoe_crown', hot: 1, c0: '#5A3A00', c1: '#E8A325', pay: [240, 800, 2400], w: 4 },
+  { n: 'Курьер HOLD', stk: 'hold_running_box', hot: 1, c0: '#6B4300', c1: '#FFC93A', pay: [300, 1200, 4000], w: 3 },
+  { n: 'HOLDBEAST', stk: 'hold_logo_globe', wild: 1, pay: [500, 2000, 10000], w: 2.2 },
   { n: 'Бонус HOLD', stk: 'hold_seal', sc: 1, w: 1.8 }];
 const WILD = 8, SC = 9, JORDAN = 7;
 const LINES = [[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[1,0,1,2,1]];
@@ -315,6 +321,15 @@ const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.ge
 
 let coins = store.get('coins') || 0, got = PRIZES.map(q => PZ.has(q.code)), sound = store.get('sound') !== false;
 let spinsLeft = store.get('day') === today() ? (store.get('left') ?? DAILY) : DAILY;
+// новый сезон: старые монеты из первой версии обнуляем один раз, полученные промокоды остаются
+let seasonReset = false; if (store.get('season') !== 2) { if (coins > 0) seasonReset = true; coins = 0; store.set('season', 2); store.set('coins', 0); }
+// ежедневный бонус за серию дней подряд (7 ступеней, дальше — максимум)
+const STREAK = [{ s: 5 }, { s: 5, c: 200 }, { s: 8 }, { s: 8, c: 400 }, { s: 10 }, { s: 12, c: 600 }, { s: 15, c: 1000, f: 5 }];
+let daily = null;
+{ const t = today(), last = store.get('sday'), y = new Date(); y.setDate(y.getDate() - 1); const yk = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
+  if (last !== t) { const st = last === yk ? (store.get('streak') || 0) + 1 : 1, r = STREAK[Math.min(st, 7) - 1];
+    spinsLeft += r.s; coins += r.c || 0; if (r.f) store.set('fs', (store.get('fs') || 0) + r.f);
+    store.set('sday', t); store.set('streak', st); store.set('coins', coins); store.set('day', t); store.set('left', spinsLeft); daily = { st, r }; } }
 const nextPrize = () => PRIZES.findIndex((p, i) => !got[i]);
 let fsLeft = store.get('fs') || 0, fsTotal = store.get('fst') || 0, busy = false, grid = null, h = 60;
 const save = () => { store.set('coins', coins); store.set('day', today()); store.set('left', spinsLeft); store.set('fs', fsLeft); store.set('fst', fsTotal); store.set('sound', sound); };
@@ -427,13 +442,13 @@ async function spin() {
     if (res.scs.length >= 3) res.scs.forEach(([c, r]) => { const e = cellEl(c, r); if (e) { e.classList.add('hit'); e.style.setProperty('--lc', '#FF7A1A'); } });
     drawLines(res.wins); }
   const old = coins; coins += gain; if (free) fsTotal += gain;
-  if (gain > 0) { streak++; celebrate(res, gain, old); msg(`ВЫИГРЫШ +${fmt(gain)}${mult > 1 ? ' (×' + mult + ')' : ''}${streak >= 2 ? ' 🔥' + streak : ''}`, 'w'); res.wins.length > 1 || gain >= 150 ? arp(5, 440) : arp(3, 392); buzz('ok'); $('cab').classList.add('party'); }
+  if (gain > 0) { streak++; celebrate(res, gain, old); msg(`ВЫИГРЫШ +${fmt(gain)}${mult > 1 ? ' (×' + mult + ')' : ''}${streak >= 2 ? ' 🔥' + streak : ''}`, 'w'); res.wins.length > 1 || gain >= 300 ? arp(5, 440) : arp(3, 392); buzz('ok'); $('cab').classList.add('party'); }
   else if (res.scs.length >= 3) msg('ГОРЯЧИЙ БОНУС ×' + res.scs.length, 'b');
   else { streak = 0; const near = nearMiss(grid); msg(near ? 'Почти! Не хватило одного значка' : 'Мимо. Крути ещё!'); if (near) heroSay('Чуть-чуть не хватило!', 1800); }
   save(); ui();
   if (res.jack) { shake(); await bigWin('ДЖЕКПОТ', 'Бесплатная доставка!', false); got[0] = true; PZ.add('dostavka'); save(); ui(); showPrize(0, true); }
-  else if (gain >= 1000) { shake(); await bigWin('МЕГА ВЫИГРЫШ', '+' + fmt(gain)); }
-  else if (gain >= 400) { shake(); await bigWin('БОЛЬШОЙ ВЫИГРЫШ', '+' + fmt(gain)); }
+  else if (gain >= 2000) { shake(); await bigWin('МЕГА ВЫИГРЫШ', '+' + fmt(gain)); }
+  else if (gain >= 800) { shake(); await bigWin('БОЛЬШОЙ ВЫИГРЫШ', '+' + fmt(gain)); }
   else if (gain > 0 && Math.random() < .35) heroSay(['Есть контакт!', 'Пошло-поехало!', 'Красиво!', 'Ещё разок?'][Math.random() * 4 | 0], 1500);
   if (res.scs.length >= 3) { const add = { 3: 5, 4: 8 }[res.scs.length] || 12; if (!free) fsTotal = 0; fsLeft += add; save(); ui(); const rn = $('runner'); rn.classList.remove('go'); void rn.offsetWidth; rn.classList.add('go'); await bigWin('ГОРЯЧИЙ БОНУС!', add + ' вращений ×2', true); heroSay('Бонус! Крутим бесплатно', 2000); }
   for (let i = 0; i < PRIZES.length; i++) if (!got[i] && coins >= PRIZES[i].goal) { got[i] = true; if (!PZ.add(PRIZES[i].code)) continue; save(); ui(); await wait(500); showPrize(i, false); while (modal.classList.contains('on')) await wait(300); }
@@ -474,12 +489,12 @@ function popText(x, y, txt, col) { const d = document.createElement('div'); d.cl
 function shake() { const c = $('cab'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); buzz('heavy'); }
 // празднование выигрыша: искры из пар, цифры над линиями, монеты летят в счётчик
 function celebrate(res, gain, old) { const wc = $('wincount'); wc.textContent = '+0'; wc.classList.remove('on'); void wc.offsetWidth; wc.classList.add('on');
-  const steps = Math.min(18, Math.max(6, Math.round(gain / 40))); let i = 0; const iv = setInterval(() => { i++; wc.textContent = '+' + fmt(Math.round(gain * i / steps)); if (i >= steps) clearInterval(iv); }, 38);
+  const steps = Math.min(18, Math.max(6, Math.round(gain / 80))); let i = 0; const iv = setInterval(() => { i++; wc.textContent = '+' + fmt(Math.round(gain * i / steps)); if (i >= steps) clearInterval(iv); }, 38);
   res.wins.forEach((w, k) => { const col = LCOL[w.li]; setTimeout(() => { w.cells.forEach(([c, r]) => { const b = strips[c].children[r].getBoundingClientRect(); sparks(b.left + b.width / 2, b.top + b.height / 2, col, 7); });
     const last = w.cells[w.cells.length - 1], b = strips[last[0]].children[last[1]].getBoundingClientRect(); popText(b.left + b.width / 2, b.top, '+' + fmt(w.amt), col); }, k * 160); });
-  const box = $('reels').getBoundingClientRect(); hitN = 0; setTimeout(() => flyCoins(box.left + box.width / 2, box.top + box.height / 2, Math.min(14, 4 + Math.round(gain / 120))), 350);
+  const box = $('reels').getBoundingClientRect(); hitN = 0; setTimeout(() => flyCoins(box.left + box.width / 2, box.top + box.height / 2, Math.min(14, 4 + Math.round(gain / 240))), 350);
   setTimeout(() => rollCoins(old, coins), 650);
-  (res.wins.length > 1 || gain >= 150) ? arp(5, 440) : arp(3, 392); buzz('ok'); $('cab').classList.add('party'); }
+  (res.wins.length > 1 || gain >= 300) ? arp(5, 440) : arp(3, 392); buzz('ok'); $('cab').classList.add('party'); }
 
 // ---- окна
 const modal = $('modal'), mcard = $('mcard');
@@ -487,10 +502,15 @@ function open(html) { mcard.innerHTML = html; modal.classList.add('on'); mcard.q
 function close() { modal.classList.remove('on'); if (fsLeft > 0 && !busy) setTimeout(spin, 600); }
 function showPrize(i, jack) { const q = PRIZES[i]; bells(10); coinRain(); heroSay(i ? 'Скидка твоя!' : 'Доставка твоя!', 2600, true);
   open(`<h3>${jack ? 'ДЖЕКПОТ!' : 'ПРИЗ ТВОЙ!'}</h3><p>Промокод на ${q.name}. Введи его при заказе в HOLD market или назови менеджеру.</p><div class="code">${q.code}</div><div class="row"><button class="btn y" data-copy="${q.code}">Скопировать</button><a class="btn" data-send href="#">Отправить другу</a><button class="btn" data-a="close">Играть дальше</button></div>`); }
+function showDaily() { const st = daily ? daily.st : (store.get('streak') || 1), r = daily ? daily.r : null, cur = Math.min(st, 7);
+  const dots = STREAK.map((q, i) => `<span class="sd${i < cur ? ' on' : ''}${i === cur - 1 ? ' now' : ''}"><b>${i + 1}</b><small>+${q.s}</small></span>`).join('');
+  const got = r ? `+${r.s} вращений${r.c ? ' и +' + fmt(r.c) + ' монет' : ''}${r.f ? ' и 5 горячих вращений' : ''}` : '';
+  bells(6); heroSay('Бонус за то, что зашёл!', 2200, true);
+  open(`<h3>${r ? 'Ежедневный бонус' : 'Новый сезон'}</h3>${r ? `<p>День ${st} подряд: ${got}.</p><div class="sdots">${dots}</div><p style="font-size:13px">Заходи каждый день — бонус растёт. Пропустишь день — серия начнётся заново.</p>` : ''}${seasonReset ? `<p style="font-size:13px">Мы обновили автомат: монеты начинаются заново, а уже полученные промокоды остались у тебя.</p>` : ''}<div class="row"><button class="btn y" data-a="close">Забрать</button></div>`); }
 function outOfSpins() { const t = new Date(), m = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1), left = Math.max(0, m - t), hh = Math.floor(left / 36e5), mm = Math.floor(left % 36e5 / 6e4);
   heroSay('Возвращайся завтра!', 2200);
-  open(`<h3>Вращения кончились</h3><p>Новые ${DAILY} вращений через ${hh} ч ${mm} мин. Монеты сохранятся: ${fmt(coins)}${PRIZES[nextPrize()] ? ' из ' + fmt(PRIZES[nextPrize()].goal) : ''}.</p><p style="margin:-4px 0 0">Пока ждёшь — загляни за подарком:</p>${adHTML()}<div style="height:14px"></div><div class="row"><a class="btn y" href="2048.html">Сыграть в 2048</a><a class="btn" data-send href="#">Позвать друга</a><button class="btn" data-a="close">Ок</button></div>`); }
-function rules() { open(`<h3>Как играть</h3><p style="text-align:left">Жми «Крутить». Совпали 3–5 одинаковых значков слева направо по одной из 10 линий — получаешь монеты.<br><br><b>HOLDBEAST</b> заменяет любой значок. 3 <b>Бонуса HOLD</b> — горячие вращения ×2.<br><br>${DAILY} вращений в день. 1 000 монет — промокод на бесплатную доставку товаров из наличия, 15 000 — на скидку 500 ₽.</p><div class="row"><button class="btn y" data-a="close">Понятно</button></div>`); }
+  open(`<h3>Вращения кончились</h3><p>Новые ${DAILY} вращений и ежедневный бонус — через ${hh} ч ${mm} мин. Монеты сохранятся: ${fmt(coins)}${PRIZES[nextPrize()] ? ' из ' + fmt(PRIZES[nextPrize()].goal) : ''}.</p><p style="margin:-4px 0 0">Пока ждёшь — загляни за подарком:</p>${adHTML()}<div style="height:14px"></div><div class="row"><a class="btn y" href="2048.html">Сыграть в 2048</a><a class="btn" data-send href="#">Позвать друга</a><button class="btn" data-a="close">Ок</button></div>`); }
+function rules() { open(`<h3>Как играть</h3><p style="text-align:left">Жми «Крутить». Совпали 3–5 одинаковых значков слева направо по одной из 10 линий — получаешь монеты.<br><br><b>HOLDBEAST</b> заменяет любой значок. 3 <b>Бонуса HOLD</b> — горячие вращения ×2.<br><br>${DAILY} вращений в день. 1 000 монет — промокод на бесплатную доставку товаров из наличия, 15 000 — на скидку 500 ₽, 30 000 — на скидку 1000 ₽.</p><div class="row"><button class="btn y" data-a="close">Понятно</button></div>`); }
 mcard.addEventListener('click', e => { const a = e.target.closest('[data-a]'); const s = e.target.closest('[data-send]');
   const cp = e.target.closest('[data-copy]'); if (cp) { copyCode(cp, cp.dataset.copy); return; }
   if (s) { sendClick(e); return; } if (!a) return; close(); });
@@ -532,6 +552,7 @@ try { const tg = window.Telegram?.WebApp; if (tg) { tg.ready(); tg.expand();
   if (tg.isVersionAtLeast?.('6.1')) { tg.setHeaderColor('#6A1A9C'); tg.setBackgroundColor('#14042C'); }
   if (tg.isVersionAtLeast?.('7.10')) tg.setBottomBarColor?.('#0B0314'); } } catch (e) {}
 requestAnimationFrame(() => { drawStatic(); placeLamps(); ui(); save(); });
+if (daily || seasonReset) setTimeout(showDaily, 650);
 setTimeout(() => heroSay(fsLeft > 0 ? 'Бонус ждёт — крути!' : spinsLeft > 0 ? 'Крути, ловим доставку!' : 'Возвращайся завтра!', 2400), 700);
 if (fsLeft > 0) msg('У тебя ' + fsLeft + ' бесплатных вращений', 'b');
 }

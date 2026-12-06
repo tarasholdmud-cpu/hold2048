@@ -80,7 +80,7 @@ header p{margin:8px 0 0;color:var(--dim);font-weight:700;font-size:14px}
 @media (max-width:360px){.mini,.tiles,.soon .stk{width:92px}.card h2{font-size:17px}}
 </style></head><body>
 <script>/* автообновление: если на сервере новая версия — перезагрузить без кэша */
-(function () { var B = '202612052149'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+(function () { var B = '202612061201'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
   if (d && d.v && d.v !== B) { var u = new URL(location.href); if (u.searchParams.get('v') !== d.v) { u.searchParams.set('v', d.v); location.replace(u.href); } } }).catch(function () {}); } catch (e) {} })();</script>
 <div class="bg" aria-hidden="true"></div><div class="rays" aria-hidden="true"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -93,19 +93,19 @@ header p{margin:8px 0 0;color:var(--dim);font-weight:700;font-size:14px}
       <span class="go" aria-hidden="true">›</span></a>
     <a class="card slot" href="slot.html">
       <div class="mini" aria-hidden="true"><div class="mini-in" id="miniSlot"></div></div>
-      <div><h2>Автомат</h2><p>Главный приз — бесплатная доставка</p><div class="chips"><span class="chip" id="cCoins">🪙 0 монет</span><span class="chip" id="cSpins">🔄 100 вращений</span></div></div>
+      <div><h2>Автомат</h2><p>Главный приз — бесплатная доставка</p><div class="chips"><span class="chip" id="cCoins">🪙 0 монет</span><span class="chip" id="cSpins">🔄 60 вращений</span></div></div>
       <span class="go" aria-hidden="true">›</span></a>
     <a class="card g2048" href="2048.html">
       <div class="tiles" aria-hidden="true" id="miniTiles"></div>
       <div><h2>2048 <b>HOLD</b></h2><p>Собери Nike Mag — промокоды до 1000 ₽</p><div class="chips"><span class="chip" id="cBest">🏆 рекорд 0</span></div></div>
       <span class="go" aria-hidden="true">›</span></a>
-    <a class="card gift" data-ad href="#" id="adCard"><img class="gimg" id="adImg" alt="Подарочный сертификат HOLD">
-      <div><h2>Сертификаты</h2><p id="adSub"></p><div class="chips"><span class="chip">🎁 3 000 ₽</span></div></div>
-      <span class="go" aria-hidden="true">›</span></a>
     <div class="card soon" aria-label="Скоро новая игра">
       <img class="stk" data-stk="hold_sit_box" alt="">
       <div><h2>Скоро</h2><p>Новая игра уже в работе. Следи за каналом HOLD</p></div>
       <span class="go" aria-hidden="true">🔒</span></div>
+    <a class="card gift" data-ad href="#" id="adCard"><img class="gimg" id="adImg" alt="Подарочный сертификат HOLD">
+      <div><h2>Сертификаты</h2><p id="adSub"></p><div class="chips"><span class="chip">🎁 3 000 ₽</span></div></div>
+      <span class="go" aria-hidden="true">›</span></a>
   </main>
   <section class="wallet" id="wallet" hidden><h2>🎁 Твои промокоды</h2><div id="codes"></div><p>Введи код при заказе в HOLD market или назови менеджеру. Один код — один заказ.</p></section>
   <a class="send" id="sendBtn" href="https://t.me/share/url" target="_blank" rel="noopener">Позвать друга</a>
@@ -155,7 +155,7 @@ $('miniSlot').innerHTML = sc('hold_running_box', '#6B4300', '#FFC93A') + sc('hol
 $('miniTiles').innerHTML = [[0, '#2C323C', '#3A414D'], [1, '#3B2A2A', '#563838'], [4, '#6A6F78', '#9AA1AC'], [10, '#142238', '#3FA9F5']].map(([i, a, b]) => `<span style="--c0:${a};--c1:${b}"><img src="${IMGS[i]}" alt=""></span>`).join('');
 // статистика игрока
 const d = new Date(), today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
-const left = get('hslot_day') === today ? (get('hslot_left') ?? 100) : 100;
+const left = get('hslot_day') === today ? (get('hslot_left') ?? 60) : 60;
 $('cCoins').textContent = '🪙 ' + fmt(get('hslot_coins')) + ' монет'; $('cSpins').textContent = '🔄 ' + left + ' вращений';
 $('cBest').textContent = '🏆 рекорд ' + fmt(get('h2048v2_best'));
 $('adImg').src = AD.img; $('adSub').textContent = AD.sub; $('adCard').href = AD.url;
